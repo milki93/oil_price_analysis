@@ -1,0 +1,17 @@
+Brent Crude Oil Price Analysis
+==================================================
+
+Time period: 1987-05-20 to 2022-11-14
+Total trading days: 9011
+
+Price Statistics:
+count    9011.000000
+mean       48.420782
+std        32.860110
+min         9.100000
+25%        19.050000
+50%        38.570000
+75%        70.090000
+max       143.950000
+
+Annualized Volatility: 40.09%
