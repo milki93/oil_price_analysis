@@ -1,86 +1,129 @@
-# Brent Oil Price Analysis
+# Brent Oil Price Analysis & Interactive Dashboard
 
-A comprehensive Python package for analyzing Brent crude oil prices and their relationship with major geopolitical and economic events.
+A comprehensive analytical platform for monitoring and analyzing Brent crude oil prices, featuring advanced Bayesian change point detection and an interactive dashboard for exploring price dynamics in relation to geopolitical and economic events.
 
-## Features
+![Dashboard Screenshot](reports/figures/dashboard_screenshot.png)
 
-- **Data Loading**: Easy loading of oil price and event data
-- **Time Series Analysis**: Stationarity testing, change point detection
-- **Visualization**: Interactive plots for price trends, volatility, and returns
-- **Event Analysis**: Correlation between major events and price movements
+## 🌟 Key Features
 
-## Installation
+### Interactive Dashboard
+- Real-time visualization of historical Brent oil prices
+- Interactive charts with zoom and pan capabilities
+- Event impact analysis with customizable date ranges
+- Volatility analysis with configurable time windows
 
-1. Clone the repository:
+### Advanced Analytics
+- Bayesian change point detection for identifying structural breaks
+- Event correlation analysis
+- Statistical modeling of price movements
+- Automated report generation
+
+### Data Processing
+- Automated data cleaning and preprocessing
+- Integration with multiple data sources
+- Efficient time series handling
+- Data export capabilities
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Python 3.8+
+- Node.js 16+ (for the dashboard frontend)
+- PostgreSQL (optional, for production deployment)
+
+### Installation
+
+1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/oil-price-analysis.git
-   cd oil-price-analysis
+   git clone https://github.com/milki93/oil_price_analysis.git
+   cd oil_price_analysis
    ```
 
-2. Create and activate a virtual environment:
+2. **Set up Python environment**
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
+   pip install -r requirements.txt
    ```
 
-3. Install the package in development mode:
+3. **Set up the dashboard**
    ```bash
-   pip install -e .
+   cd dashboard/frontend
+   npm install
    ```
 
-## Usage
+## 🖥️ Running the Application
 
-### Command Line
-
+### Start the Backend API
 ```bash
-# Run the main analysis
-python src/run_analysis.py
+cd dashboard/backend
+python app.py
 ```
 
-### Python API
-
-```python
-from oil_analysis import load_data, preprocess_data, plot_price_timeline
-
-# Load and prepare data
-df_prices, df_events = load_data()
-df_prices = preprocess_data(df_prices)
-
-# Generate visualizations
-plot_price_timeline(df_prices, df_events)
+### Start the Frontend Development Server
+```bash
+cd dashboard/frontend
+npm run dev
 ```
 
-## Project Structure
+The dashboard will be available at `http://localhost:3000`
+
+## 📊 Data Sources
+
+- **Brent Crude Oil Prices**: [U.S. Energy Information Administration](https://www.eia.gov/)
+- **Geopolitical Events**: Manually curated dataset of major global events
+- **Economic Indicators**: Various publicly available economic datasets
+
+## 🏗️ Project Structure
 
 ```
 oil_price_analysis/
-├── data/
-│   ├── raw/               # Raw data files
-│   └── processed/         # Processed data
-├── docs/                  # Documentation
-├── notebooks/             # Jupyter notebooks for exploration
-├── reports/               # Generated reports and figures
-├── src/
-│   └── oil_analysis/      # Main package
-│       ├── __init__.py
-│       ├── analysis.py    # Analysis functions
-│       ├── data_loader.py # Data loading utilities
-│       └── visualization.py # Plotting functions
-├── tests/                 # Unit tests
+├── dashboard/               # Interactive dashboard application
+│   ├── backend/            # Flask API server
+│   └── frontend/           # React-based frontend
+├── data/                   # Data storage
+│   ├── raw/                # Raw data files
+│   └── processed/          # Processed datasets
+├── reports/                # Analysis reports and figures
+│   └── figures/            # Generated visualizations
+├── scripts/                # Data processing and analysis scripts
+├── src/                    # Core Python package
+│   └── oil_analysis/       # Analysis modules
+├── tests/                  # Test suite
 ├── .gitignore
 ├── README.md
-├── requirements.txt
-└── setup.py
+└── requirements.txt
 ```
 
-## Data Sources
+## 📈 Features in Detail
 
-- **Oil Prices**: [Brent Crude Prices](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&s=rbrte&f=d)
-- **Events Data**: Manually curated dataset of major events
+### Bayesian Change Point Detection
+- Implements state-of-the-art Bayesian methods for identifying structural breaks
+- Provides uncertainty estimates for detected change points
+- Visualizes change points in the context of price movements
 
-## License
+### Interactive Visualizations
+- Time series plots with event annotations
+- Volatility analysis with configurable windows
+- Event impact assessment tools
+- Custom date range selection
 
-MIT
+### API Endpoints
+- RESTful API for data access
+- Support for filtering and aggregation
+- CORS enabled for frontend integration
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read our [contributing guidelines](CONTRIBUTING.md) to get started.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 📬 Contact
+
+For questions or feedback, please open an issue or contact the maintainers.
 ```
 
 ## Setup Instructions
