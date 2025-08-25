@@ -133,16 +133,95 @@ For questions or feedback, please open an issue or contact the maintainers.
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
-3. Install dependencies:
+
+3. **Install Python dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
-## Data Sources
-- Brent crude oil price data (to be collected)
-- Geopolitical event timeline (to be compiled)
+4. **Set up the dashboard frontend**
+   ```bash
+   cd dashboard/frontend
+   npm install
+   ```
 
-## Getting Started
-1. Run the data collection notebook in `notebooks/`
-2. Execute the analysis pipeline from `src/`
-3. View results in `reports/`
+## 🚀 Running the Application
+
+### 1. Start the Backend API
+```bash
+cd dashboard/backend
+python app.py
+```
+
+### 2. Start the Frontend Development Server
+```bash
+cd dashboard/frontend
+npm run dev
+```
+
+The dashboard will be available at `http://localhost:3000`
+
+## 📊 Data Sources
+
+### Primary Data
+- **Brent Crude Oil Prices**: [U.S. Energy Information Administration](https://www.eia.gov/)
+- **Geopolitical Events**: Curated dataset of major global events affecting oil markets
+- **Economic Indicators**: Key economic metrics from various public sources
+
+### Data Processing
+- Raw data is processed using scripts in the `scripts/` directory
+- Processed data is stored in `data/processed/`
+- Event data is mapped to price movements using Bayesian analysis
+
+## 🛠 Project Structure
+
+```
+├── dashboard/               # Interactive dashboard application
+│   ├── backend/            # Flask API server
+│   └── frontend/           # React-based frontend
+├── data/                   # Data storage
+│   ├── raw/                # Raw data files
+│   └── processed/          # Processed datasets
+├── reports/                # Analysis reports and figures
+│   └── figures/            # Generated visualizations
+├── scripts/                # Data processing and analysis scripts
+│   ├── process_oil_data.py
+│   ├── simple_bayesian.py
+│   └── advanced_bayesian_cp.py
+└── src/                    # Core Python package
+    └── oil_analysis/       # Analysis modules
+```
+
+## 📈 Key Features
+
+### Bayesian Change Point Detection
+- Implements state-of-the-art Bayesian methods for identifying structural breaks
+- Provides uncertainty estimates for detected change points
+- Visualizes change points in the context of price movements
+
+### Interactive Dashboard
+- Real-time visualization of historical Brent oil prices
+- Event impact analysis with customizable date ranges
+- Volatility analysis with configurable time windows
+- Responsive design for all device types
+
+### API Endpoints
+- RESTful API for data access
+- Support for filtering and aggregation
+- CORS enabled for frontend integration
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 📬 Contact
+
+For questions or feedback, please open an issue or contact the maintainers.
